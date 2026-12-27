@@ -92,6 +92,7 @@
             <!-- what the app is, and what it needs beside it (app-catalog.ts). A companion
                  that has a public home is the way to get it: the pill is the link -->
             <div class="kind">
+              {#if !$app.published}<Badge warn>{$t.draft}</Badge>{/if}
               <Badge quiet>{$t.categories[catalog.category]}</Badge>
               {#if catalog.companion === "companion-needed" && catalog.companionUrl}
                 <a

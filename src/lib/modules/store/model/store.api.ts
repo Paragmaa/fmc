@@ -35,9 +35,7 @@ export interface ImageFetch {
   onProgress: (pct: number) => void;
 }
 const fetchImage = async ({ rec, onProgress }: ImageFetch) => {
-  // a draft (published = false, seen only by a moderator, 1754800000_users_moderator.js) has no
-  // download hook — it serves published records only — so its file comes straight, uncounted
-  const res = await fetch(rec.published ? firmwareDownloadUrl(rec) : fileUrl(rec, "image"));
+  const res = await fetch(firmwareDownloadUrl(rec));
 
   if (!res.ok || !res.body) throw new FetchError("image", res.status);
   const total = Number(res.headers.get("content-length")) || 0;
@@ -102,10 +100,13 @@ export const saveFirmwareImageFx = createEffect(async (job: ImageFetch) => {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 });
 
-// the hook behind these bumps `downloads` and redirects to the file
-export const appDownloadUrl = (rec: RecordModel) => `${pb.baseURL}/api/apps/${rec.id}/download`;
+// The hook behind these bumps `downloads` and redirects to the file. It serves published records
+// only, so a draft (seen by testers and moderators, 1756200000_users_role.js) comes straight from
+// its file, uncounted.
+export const appDownloadUrl = (rec: RecordModel) =>
+  rec.published ? `${pb.baseURL}/api/apps/${rec.id}/download` : fileUrl(rec, "package");
 export const firmwareDownloadUrl = (rec: RecordModel) =>
-  `${pb.baseURL}/api/firmwares/${rec.id}/download`;
+  rec.published ? `${pb.baseURL}/api/firmwares/${rec.id}/download` : fileUrl(rec, "image");
 
 // The 64-byte header at the front of a .wp2app: name, version and image CRC — all a comparison
 // with the watch needs, so only those bytes are fetched (PocketBase serves files with Range).

@@ -98,11 +98,11 @@ export const $likes = createStore<RecordModel[]>([]);
 // it doesn't need patching when downloads/likes move elsewhere
 export const $watchface = createStore<RecordModel | null>(null);
 export const $watchfaceLoading = marketApi.loadWatchfaceFx.pending;
-// the owner, or a moderator (a `users` flag a superuser sets in the PocketBase admin UI): who
+// the owner, or a moderator (`users.role`, which a superuser sets in the PocketBase admin UI): who
 // may delete or unpublish the face — the watchfaces rules' test, so the menu never offers what
 // the server refuses
 export const $canModerate = combine($watchface, authModel.$user, (wf, user) =>
-  Boolean(wf && user && (wf.owner === user.id || user.moderator === true)),
+  Boolean(wf && user && (wf.owner === user.id || user.role === "moderator")),
 );
 export const $items = createStore<RecordModel[]>([]);
 // creators over the "Top creators" thresholds — see lib/top-creators. Derived from the
