@@ -32,7 +32,7 @@ import {
 } from "./canvas";
 import { FULL_BLEED_R, drawProceduralArc, drawSector, hexRGB, progressFrac } from "./arc";
 import { CENTER, SCREEN } from "./screen";
-import { animOf, procOf } from "../document/proc";
+import { crownFrames, animOf, procOf } from "../document/proc";
 import { animPlace } from "./anim";
 import { drawProc } from "./proc";
 
@@ -303,13 +303,15 @@ function drawPicked(
     return null;
   let idx = 0;
 
+  const crown = crownFrames(l);
+
   if (frames.length > 1) {
-    const v = Math.floor(idValue(source, env.sim, env.t));
+    const v = crown ? env.sim.crown : Math.floor(idValue(source, env.sim, env.t));
 
     idx = ((v % frames.length) + frames.length) % frames.length;
   }
   const b = bmpOf(env.store, frames[idx]);
-  const anim = animOf(l);
+  const anim = crown ? null : animOf(l);
 
   if (anim && b) {
     const { scrub, wakeAt } = env.sim;

@@ -3,8 +3,8 @@
 // offers to override.
 import { combine, createEvent, createStore, sample } from "effector";
 import { collectIdsDoc, defaultSim, idValue, timeParts, type Sim } from "../core/document/sources";
-import { CLIPS, animOf, hasProc, RINGS } from "../core/document/proc";
-import { $selected } from "./selection.model";
+import { animatedIn, crownFrames, CLIPS, animOf, hasProc, RINGS } from "../core/document/proc";
+import { $screen, $selected } from "./selection.model";
 import { nextClip } from "../core/render/proc-scene";
 import type { Point } from "../core/render/canvas";
 import type { Doc } from "../core/document/doc";
@@ -12,6 +12,12 @@ import { $doc, docLoaded } from "./doc.model";
 
 // ---- stores ----
 export const $sim = createStore<Sim>(defaultSim());
+// Each visible sequence reads the same encoder and wraps at its own length.
+export const $crownCount = combine($doc, $screen, (doc, screen) => {
+  const layers = doc?.screens.find((s) => s.kind === screen)?.layers ?? [];
+
+  return animatedIn(layers).reduce((max, l) => Math.max(max, crownFrames(l)), 0);
+});
 /** Every data source appearing in the document, with the max its widget declares. */
 export const $ids = createStore<{ id: number; max: number }[]>([]);
 
@@ -98,8 +104,8 @@ sample({
 sample({
   clock: docLoaded,
   source: $sim,
-  filter: (sim) => sim.clipAt !== null || sim.touch !== null,
-  fn: (sim) => ({ ...sim, touch: null, clip: 0, clipAt: null }),
+  filter: (sim) => sim.clipAt !== null || sim.touch !== null || sim.crown !== 0,
+  fn: (sim) => ({ ...sim, touch: null, crown: 0, clip: 0, clipAt: null }),
   target: $sim,
 });
 // the timeline holds the canvas only while its section is on screen (or until another face loads)
