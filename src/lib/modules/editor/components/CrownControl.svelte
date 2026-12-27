@@ -72,7 +72,20 @@
     onkeydown={key}
     onwheel={wheel}
   >
-    <span style:transform={"rotate(" + $sim.crown.turns * 15 + "deg)"}></span>
+    {#if $sim.showCrownIndicator}
+      <svg aria-hidden="true" viewBox="-50 -50 100 100">
+        <circle r="37" fill="none" stroke="#ffffffb0" stroke-width="5" />
+        <circle r="37" fill="none" stroke="#0a0a0a" stroke-width="2.5" />
+        <circle
+          cy="-37"
+          r="7"
+          transform={"rotate(" + $sim.crown.turns * 15 + ")"}
+          fill="var(--color-accent)"
+          stroke="white"
+          stroke-width="2.5"
+        />
+      </svg>
+    {/if}
   </div>
 {:else}
   <label class="type-caption">
@@ -107,25 +120,13 @@
     user-select: none;
     border-radius: 50%;
   }
-  .crown span {
-    width: 76%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 2px solid var(--color-text);
-    background: oklch(from var(--color-background) l c h / 55%);
-    display: flex;
-    justify-content: center;
+  .crown svg {
+    width: 100%;
+    pointer-events: none;
   }
-  .crown span::before {
-    content: "";
-    height: 36%;
-    width: 14%;
-    border-radius: 1rem;
-    background: var(--color-accent);
-  }
-  .crown:hover span,
-  .crown:focus-visible span {
-    border-color: var(--color-accent);
+  .crown:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
   label {
     display: grid;

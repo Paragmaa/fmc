@@ -226,6 +226,7 @@ export interface Sim {
   clip: number;
   /** Relative encoder steps, independent of wake animations and the clock. */
   crown: Crown;
+  showCrownIndicator: boolean;
   clipAt: number | null;
   /** When the screen last "woke", for the animated image (0x82 type 2); null = at rest. */
   wakeAt: number | null;
@@ -297,6 +298,7 @@ export function defaultSim(): Sim {
     theme: 0,
     touch: null,
     crown: restingCrown,
+    showCrownIndicator: false,
     clip: 0,
     clipAt: null,
     wakeAt: null,
@@ -318,6 +320,7 @@ export const previewSim = (sim: Sim): Sim => ({
   showSlotPlaceholders: false,
   touch: null,
   crown: restingCrown,
+  showCrownIndicator: false,
   clip: 0,
   clipAt: null,
   wakeAt: null,

@@ -100,6 +100,21 @@
     </div>
   </PanelSection>
   <PanelSection title={$t.display}>
+    {#if $crownCount}
+      <div class="switch-row">
+        <Switch
+          label={$t.crownIndicator}
+          checked={$sim.showCrownIndicator}
+          onChange={(v) => simPatched({ showCrownIndicator: v })}
+        />
+        <button
+          type="button"
+          class="check-label"
+          onclick={() => simPatched({ showCrownIndicator: !$sim.showCrownIndicator })}
+          >{$t.crownIndicator}</button
+        >
+      </div>
+    {/if}
     <div class="switch-row">
       <Switch
         checked={$sim.showSlotPlaceholders}
