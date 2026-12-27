@@ -86,7 +86,7 @@ export const t = dict(
     crown: "Crown sequence",
     crownFiles: "Choose at least two images of the same size.",
     crownHint:
-      "Drag the crown up or down, scroll over it or use the arrow keys. Frames loop in the preview.",
+      "Drag the crown up or down, scroll over it or use the arrow keys. The sequence reverses at each end.",
     imageFile: "Image…",
     emptyImage: "Empty image",
     touchRings: "Touch rings (Watch 3 Pro)",
@@ -299,7 +299,7 @@ export const t = dict(
       crown: "Серия для колёсика",
       crownFiles: "Выберите два или более изображения одного размера.",
       crownHint:
-        "Тяните колёсико вверх или вниз, прокручивайте мышью или нажимайте стрелки. Предпросмотр зациклен.",
+        "Тяните колёсико вверх или вниз, прокручивайте мышью или нажимайте стрелки. На краях последовательность меняет направление.",
       imageFile: "Изображение…",
       emptyImage: "Пустое изображение",
       touchRings: "Кольца касания (Watch 3 Pro)",
@@ -499,7 +499,7 @@ export const t = dict(
       crown: "Серія для коліщатка",
       crownFiles: "Виберіть щонайменше два зображення однакового розміру.",
       crownHint:
-        "Тягніть коліщатко вгору чи вниз, прокручуйте мишею або натискайте стрілки. Перегляд зациклено.",
+        "Тягніть коліщатко вгору чи вниз, прокручуйте мишею або натискайте стрілки. На краях послідовність змінює напрямок.",
       imageFile: "Зображення…",
       emptyImage: "Порожнє зображення",
       touchRings: "Кільця дотику (Watch 3 Pro)",
@@ -699,7 +699,7 @@ export const t = dict(
       crown: "Secuencia con corona",
       crownFiles: "Elige al menos dos imágenes del mismo tamaño.",
       crownHint:
-        "Arrastra la corona hacia arriba o abajo, usa la rueda del ratón o las flechas. La vista previa se repite en bucle.",
+        "Arrastra la corona hacia arriba o abajo, usa la rueda del ratón o las flechas. La secuencia cambia de sentido en cada extremo.",
       imageFile: "Imagen…",
       emptyImage: "Imagen vacía",
       touchRings: "Anillos táctiles (Watch 3 Pro)",
@@ -898,7 +898,8 @@ export const t = dict(
       addLayer: "लेयर जोड़ें",
       crown: "क्राउन क्रम",
       crownFiles: "एक ही आकार की कम से कम दो इमेज चुनें।",
-      crownHint: "क्राउन को ऊपर या नीचे खींचें, स्क्रॉल करें या तीर कुंजियाँ दबाएँ। प्रीव्यू में फ़्रेम दोहराए जाते हैं।",
+      crownHint:
+        "क्राउन को ऊपर या नीचे खींचें, स्क्रॉल करें या तीर कुंजियाँ दबाएँ। हर छोर पर फ़्रेम का क्रम उलट जाता है।",
       imageFile: "इमेज…",
       emptyImage: "खाली इमेज",
       touchRings: "टच रिंग (Watch 3 Pro)",

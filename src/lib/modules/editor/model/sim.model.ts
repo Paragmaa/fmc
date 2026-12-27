@@ -3,6 +3,7 @@
 // offers to override.
 import { combine, createEvent, createStore, sample } from "effector";
 import { collectIdsDoc, defaultSim, idValue, timeParts, type Sim } from "../core/document/sources";
+import { restingCrown, turnCrown } from "../core/document/crown";
 import { animatedIn, crownFrames, CLIPS, animOf, hasProc, RINGS } from "../core/document/proc";
 import { $screen, $selected } from "./selection.model";
 import { nextClip } from "../core/render/proc-scene";
@@ -12,12 +13,13 @@ import { $doc, docLoaded } from "./doc.model";
 
 // ---- stores ----
 export const $sim = createStore<Sim>(defaultSim());
-// Each visible sequence reads the same encoder and wraps at its own length.
-export const $crownCount = combine($doc, $screen, (doc, screen) => {
+// Sequences share a dial but reverse at their own endpoints.
+const $crownCounts = combine($doc, $screen, (doc, screen) => {
   const layers = doc?.screens.find((s) => s.kind === screen)?.layers ?? [];
 
-  return animatedIn(layers).reduce((max, l) => Math.max(max, crownFrames(l)), 0);
+  return [...new Set(animatedIn(layers).map(crownFrames).filter(Boolean))];
 });
+export const $crownCount = $crownCounts.map((counts) => Math.max(0, ...counts));
 /** Every data source appearing in the document, with the max its widget declares. */
 export const $ids = createStore<{ id: number; max: number }[]>([]);
 
@@ -32,6 +34,7 @@ export const $animValue = combine($selected, $sim, (sel, sim) => {
 });
 
 // ---- events ----
+export const crownTurned = createEvent<number>();
 export const simPatched = createEvent<Partial<Sim>>();
 /** The inspector's animation section went away: the selection left the animated image, the
  *  panel switched, or the phone's sheet closed. Its timeline lets go of the canvas then. */
@@ -51,6 +54,12 @@ const answers = (doc: Doc | null, type: number) =>
 // times replays its sweep, as waking the screen does. Harmless for a face without one.
 const MOVES_SUN = ["time", "sunrise", "sunset", "live"] as const;
 
+sample({
+  clock: crownTurned,
+  source: { sim: $sim, counts: $crownCounts },
+  fn: ({ sim, counts }, steps) => ({ crown: turnCrown(sim.crown, counts, steps) }),
+  target: simPatched,
+});
 sample({
   clock: simPatched,
   source: $sim,
@@ -104,8 +113,8 @@ sample({
 sample({
   clock: docLoaded,
   source: $sim,
-  filter: (sim) => sim.clipAt !== null || sim.touch !== null || sim.crown !== 0,
-  fn: (sim) => ({ ...sim, touch: null, crown: 0, clip: 0, clipAt: null }),
+  filter: (sim) => sim.clipAt !== null || sim.touch !== null || sim.crown !== restingCrown,
+  fn: (sim) => ({ ...sim, touch: null, crown: restingCrown, clip: 0, clipAt: null }),
   target: $sim,
 });
 // the timeline holds the canvas only while its section is on screen (or until another face loads)

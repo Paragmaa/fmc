@@ -32,6 +32,7 @@ import {
 } from "./canvas";
 import { FULL_BLEED_R, drawProceduralArc, drawSector, hexRGB, progressFrac } from "./arc";
 import { CENTER, SCREEN } from "./screen";
+import { crownIndex } from "../document/crown";
 import { crownFrames, animOf, procOf } from "../document/proc";
 import { animPlace } from "./anim";
 import { drawProc } from "./proc";
@@ -305,8 +306,10 @@ function drawPicked(
 
   const crown = crownFrames(l);
 
-  if (frames.length > 1) {
-    const v = crown ? env.sim.crown : Math.floor(idValue(source, env.sim, env.t));
+  if (crown) {
+    idx = crownIndex(env.sim.crown, crown);
+  } else if (frames.length > 1) {
+    const v = Math.floor(idValue(source, env.sim, env.t));
 
     idx = ((v % frames.length) + frames.length) % frames.length;
   }

@@ -1,10 +1,11 @@
 <script lang="ts">
   import { editorModel } from "../model";
   import { t } from "../i18n";
-  const { $sim: sim, simPatched } = editorModel;
+  import { crownIndex, stepsToFrame } from "../core/document/crown";
+  const { $sim: sim, crownTurned: turn } = editorModel;
   let { count, overlay = false }: { count: number; overlay?: boolean } = $props();
-  const frame = $derived((($sim.crown % count) + count) % count);
-  const turn = (steps: number) => simPatched({ crown: $sim.crown + steps });
+  const frame = $derived(crownIndex($sim.crown, count));
+  const seek = (index: number) => turn(stepsToFrame($sim.crown, count, index));
   let lastY = 0;
   let wheelDelta = 0;
 
@@ -37,10 +38,10 @@
         turn(-1);
         break;
       case "Home":
-        turn(-frame);
+        seek(0);
         break;
       case "End":
-        turn(count - 1 - frame);
+        seek(count - 1);
         break;
       default:
         return;
@@ -71,7 +72,7 @@
     onkeydown={key}
     onwheel={wheel}
   >
-    <span style:transform={"rotate(" + (frame * 360) / count + "deg)"}></span>
+    <span style:transform={"rotate(" + $sim.crown.turns * 15 + "deg)"}></span>
   </div>
 {:else}
   <label class="type-caption">
@@ -83,7 +84,7 @@
       value={frame}
       aria-label={$t.crown}
       aria-valuetext={String(frame + 1)}
-      oninput={(e) => turn(e.currentTarget.valueAsNumber - frame)}
+      oninput={(e) => seek(e.currentTarget.valueAsNumber)}
       onwheel={wheel}
       onkeydown={key}
     />
