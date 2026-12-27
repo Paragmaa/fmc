@@ -122,3 +122,21 @@ test("the risk tick is asked again for every image", async () => {
   await allSettled(storeModel.firmwareRequested, { scope, params: "f2" });
   expect(scope.getState(storeModel.$riskAccepted)).toBe(false);
 });
+
+test("a draft downloads from its file: the counting hook serves published records only", () => {
+  const app = { collectionId: "apps", package: "a.wp2app" };
+  const fw = { collectionId: "fws", image: "f.bin" };
+
+  expect(storeApi.appDownloadUrl(rec("a1", { ...app, published: true }))).toMatch(
+    /\/api\/apps\/a1\/download$/,
+  );
+  expect(storeApi.appDownloadUrl(rec("a1", { ...app, published: false }))).toMatch(
+    /\/api\/files\/apps\/a1\/a\.wp2app$/,
+  );
+  expect(storeApi.firmwareDownloadUrl(rec("f1", { ...fw, published: true }))).toMatch(
+    /\/api\/firmwares\/f1\/download$/,
+  );
+  expect(storeApi.firmwareDownloadUrl(rec("f1", { ...fw, published: false }))).toMatch(
+    /\/api\/files\/fws\/f1\/f\.bin$/,
+  );
+});

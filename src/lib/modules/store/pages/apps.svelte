@@ -248,6 +248,7 @@
                 {#if app.summary}<span class="desc type-small">{app.summary}</span>{/if}
                 <span class="meta type-caption">
                   {#if app.version}<span>v{app.version}</span>{/if}
+                  {#if !app.published}<Badge warn>{$t.draft}</Badge>{/if}
                   <Badge quiet>{$t.categories[catalog.category]}</Badge>
                   <Badge quiet>{$t.companions[catalog.companion]}</Badge>
                   {#if $onWatch[app.id] === "update"}
